@@ -21,103 +21,42 @@ namespace Parser
         }
     }
 
-    // Abstract Syntax Tree (AST) Node Classes
-    internal abstract class ASTNode
-    {
-        public abstract void Print(int depth = 0);
-        
-        protected void PrintIndent(int depth, string text)
-        {
-            Console.WriteLine(new string(' ', depth * 2) + text);
-        }
-    }
-
-    internal class Program : ASTNode
+    internal class Program
     {
         public FunctionDeclaration Main { get; set; }
-
-        public override void Print(int depth = 0)
-        {
-            PrintIndent(depth, "PROGRAM");
-            Main?.Print(depth + 1);
-        }
     }
 
-    internal class FunctionDeclaration : ASTNode
+    internal class FunctionDeclaration
     {
         public string ReturnType { get; set; }
         public string Name { get; set; }
         public List<Parameter> Parameters { get; set; } = new();
         public Block Body { get; set; }
-
-        public override void Print(int depth = 0)
-        {
-            PrintIndent(depth, $"FUNCTION_DECLARATION (Type: {ReturnType}, Name: {Name})");
-            if (Parameters.Count > 0)
-            {
-                PrintIndent(depth + 1, "PARAMETERS");
-                foreach (var param in Parameters)
-                {
-                    param.Print(depth + 2);
-                }
-            }
-            Body?.Print(depth + 1);
-        }
     }
 
-    internal class Parameter : ASTNode
+    internal class Parameter
     {
         public string Type { get; set; }
         public string Name { get; set; }
-
-        public override void Print(int depth = 0)
-        {
-            PrintIndent(depth, $"PARAMETER (Type: {Type}, Name: {Name})");
-        }
     }
 
-    internal class Block : ASTNode
+    internal class Block
     {
         public List<Statement> Statements { get; set; } = new();
-
-        public override void Print(int depth = 0)
-        {
-            PrintIndent(depth, "BLOCK");
-            foreach (var stmt in Statements)
-            {
-                stmt?.Print(depth + 1);
-            }
-        }
     }
 
     // Statement Types
-    internal abstract class Statement : ASTNode { }
+    internal abstract class Statement { }
 
     internal class DeclarationStatement : Statement
     {
         public string Type { get; set; }
         public List<string> Variables { get; set; } = new();
-
-        public override void Print(int depth = 0)
-        {
-            PrintIndent(depth, $"DECLARATION (Type: {Type})");
-            foreach (var var in Variables)
-            {
-                PrintIndent(depth + 1, $"VARIABLE: {var}");
-            }
-        }
     }
-
     internal class AssignmentStatement : Statement
     {
         public string Variable { get; set; }
         public Expression Value { get; set; }
-
-        public override void Print(int depth = 0)
-        {
-            PrintIndent(depth, $"ASSIGNMENT (Variable: {Variable})");
-            Value?.Print(depth + 1);
-        }
     }
 
     internal class IfStatement : Statement
@@ -125,83 +64,38 @@ namespace Parser
         public Expression Condition { get; set; }
         public Block ThenBlock { get; set; }
         public Block ElseBlock { get; set; }
-
-        public override void Print(int depth = 0)
-        {
-            PrintIndent(depth, "IF_STATEMENT");
-            PrintIndent(depth + 1, "CONDITION");
-            Condition?.Print(depth + 2);
-            PrintIndent(depth + 1, "THEN");
-            ThenBlock?.Print(depth + 2);
-            if (ElseBlock != null)
-            {
-                PrintIndent(depth + 1, "ELSE");
-                ElseBlock?.Print(depth + 2);
-            }
-        }
     }
 
     internal class ReturnStatement : Statement
     {
         public Expression Value { get; set; }
-
-        public override void Print(int depth = 0)
-        {
-            PrintIndent(depth, "RETURN_STATEMENT");
-            Value?.Print(depth + 1);
-        }
     }
 
     // Expression Types
-    internal abstract class Expression : ASTNode { }
+    internal abstract class Expression { }
 
     internal class BinaryExpression : Expression
     {
         public Expression Left { get; set; }
         public string Operator { get; set; }
         public Expression Right { get; set; }
-
-        public override void Print(int depth = 0)
-        {
-            PrintIndent(depth, $"BINARY_EXPRESSION (Operator: {Operator})");
-            PrintIndent(depth + 1, "LEFT");
-            Left?.Print(depth + 2);
-            PrintIndent(depth + 1, "RIGHT");
-            Right?.Print(depth + 2);
-        }
     }
 
     internal class UnaryExpression : Expression
     {
         public string Operator { get; set; }
         public Expression Operand { get; set; }
-
-        public override void Print(int depth = 0)
-        {
-            PrintIndent(depth, $"UNARY_EXPRESSION (Operator: {Operator})");
-            Operand?.Print(depth + 1);
-        }
     }
 
     internal class Literal : Expression
     {
         public string Type { get; set; }
         public string Value { get; set; }
-
-        public override void Print(int depth = 0)
-        {
-            PrintIndent(depth, $"LITERAL (Type: {Type}, Value: {Value})");
-        }
     }
 
     internal class Identifier : Expression
     {
         public string Name { get; set; }
-
-        public override void Print(int depth = 0)
-        {
-            PrintIndent(depth, $"IDENTIFIER ({Name})");
-        }
     }
 
     // PARSER CLASS
@@ -506,7 +400,7 @@ namespace Parser
 
             return left;
         }
-
+      
         private Expression ParseUnaryExpression()
         {
             if (Check("OPERATOR", "-") || Check("OPERATOR", "+"))
@@ -549,7 +443,7 @@ namespace Parser
 
             throw new ParseException($"Unexpected token in expression: {CurrentToken}");
         }
-
+        
         // ===== HELPERS =====
         private bool IsDataType(string keyword)
         {

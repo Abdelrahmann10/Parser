@@ -18,7 +18,7 @@ namespace Parser
                 } else {
                     y = 3.1; // Another comment
                 }
-                return 0;
+                   return 0;
                 }";
     }
 

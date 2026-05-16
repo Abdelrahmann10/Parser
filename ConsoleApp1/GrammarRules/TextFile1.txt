@@ -1,0 +1,17 @@
+﻿-------------------------------------------------
+---------------- Grammar Rules ------------------
+-------------------------------------------------
+
+1.  Program  ---> int main() { StmtList }
+2.  StmtList ---> Stmt StmtList | epsilon
+3.  Stmt     ---> DeclStamt | IfStmt | AssignStmt | ReturnStmt
+4.  DeclStmt ---> Type IdList ;
+5.   Type     ---> int | float | double
+6.   IdList   ---> id , IdList | id
+7.   IfStmt    ---> if(condition) { StmtList } else { StmtList }
+8.   Condition ---> E RelOp E
+9.   RelOp ---> == | < | > | !=
+10.  AssignStmt ---> id = E ;
+11.  E  ---> E + T | E - T | T
+12.  T ---> id | num_int | num_float
+13.  return ---> return E ;

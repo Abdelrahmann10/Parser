@@ -14,15 +14,14 @@ namespace Parser
 
                 // SCANNING
                 List<Token> tokens = ScannerIntegration.Tokenize(code);
-
+                ScannerIntegration.PrintTokens(tokens);
                 // PARSING 
                 ParserEngine parser = new ParserEngine(tokens);
                 Program ast = parser.Parse();
 
                 Console.WriteLine("*****************  COMPILATION SUCCESSFUL  *****************\n");
+                Console.WriteLine("No errors found. Program compiled successfully\n");
 
-                Console.WriteLine("--> ABSTRACT SYNTAX TREE\n");
-                ast.Print();
             }
             catch (ParseException ex)
             {
